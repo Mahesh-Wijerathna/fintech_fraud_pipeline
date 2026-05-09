@@ -93,6 +93,20 @@ services:
       kafka-topics --list --bootstrap-server kafka:29092
       "
 
+  # ── Kafka UI (Kafdrop) ─────────────────────────────────────────────────────
+  kafdrop:
+    image: obsidiandynamics/kafdrop:latest
+    container_name: fraud_kafdrop
+    depends_on:
+      kafka:
+        condition: service_healthy
+    ports:
+      - "9000:9000"
+    environment:
+      KAFKA_BROKERCONNECT: kafka:29092
+      JVM_OPTS: "-Xms32M -Xmx64M"
+    restart: unless-stopped
+
   # ── Apache Spark ───────────────────────────────────────────────────────────
   spark-master:
     image: bitnamilegacy/spark:3.5.1
@@ -162,6 +176,25 @@ services:
       POSTGRES_PASSWORD: fraud_pass
     volumes:
       - ./data:/opt/data
+  
+  # ── Report Generator ───────────────────────────────────────────────────────
+  report-generator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fraud_report_generator
+    restart: "no"
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: fraud_db
+      POSTGRES_USER: fraud_user
+      POSTGRES_PASSWORD: fraud_pass
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data
 
   # ── Airflow Init ───────────────────────────────────────────────────────────
   airflow-init:

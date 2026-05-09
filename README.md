@@ -146,19 +146,104 @@ Open: **http://localhost:8080** (Spark Master dashboard)
 
 ### Step 6 — Generate the Analytic Report
 
-After the pipeline has been running for a few minutes:
+After the pipeline has been running for a few minutes you can generate the analytic report.
+
+Option A — Run locally
 
 ```bash
-# Install dependencies (if running locally)
-pip install psycopg2-binary
+# (optional) install deps if running locally
+pip install -r requirements.txt    # or: pip install psycopg2-binary
 
-# Generate the report
+# Run the report generator
 python report_generator.py
 ```
 
-Output files:
+Option B — Run in Docker (recommended if you don't want Python installed locally)
+
+Build the image (from the repo root):
+
+```bash
+docker build -t report-generator:latest .
+```
+
+Run the container (Postgres on your Windows host):
+
+POSIX / WSL / Git Bash
+
+```bash
+docker run --rm \
+      -e POSTGRES_HOST=host.docker.internal \
+      -e POSTGRES_PORT=5432 \
+      -e POSTGRES_DB=fraud_db \
+      -e POSTGRES_USER=fraud_user \
+      -e POSTGRES_PASSWORD=fraud_pass \
+      -v $(pwd)/data/reports:/app/data/reports \
+      report-generator:latest
+```
+
+PowerShell
+
+```powershell
+docker run --rm `
+      -e POSTGRES_HOST=host.docker.internal `
+      -e POSTGRES_PORT=5432 `
+      -e POSTGRES_DB=fraud_db `
+      -e POSTGRES_USER=fraud_user `
+      -e POSTGRES_PASSWORD=fraud_pass `
+      -v ${PWD}/data/reports:/app/data/reports `
+      report-generator:latest
+```
+
+If PostgreSQL runs in a container on the same Compose network, set `POSTGRES_HOST=postgres` (service name) and mount the full data folder:
+
+```bash
+docker run --rm \
+      -e POSTGRES_HOST=postgres \
+      -e POSTGRES_PORT=5432 \
+      -e POSTGRES_DB=fraud_db \
+      -e POSTGRES_USER=fraud_user \
+      -e POSTGRES_PASSWORD=fraud_pass \
+      -v $(pwd)/data:/app/data \
+      --network=fintech_fraud_pipeline_default \
+      report-generator:latest
+```
+
+Docker Compose service (optional)
+
+Add this service to `docker-compose.yml` to run the report generator alongside the stack:
+
+```yaml
+report-generator:
+      build:
+            context: .
+            dockerfile: Dockerfile
+      container_name: fraud_report_generator
+      environment:
+            POSTGRES_HOST: postgres
+            POSTGRES_PORT: 5432
+            POSTGRES_DB: fraud_db
+            POSTGRES_USER: fraud_user
+            POSTGRES_PASSWORD: fraud_pass
+      depends_on:
+            postgres:
+                  condition: service_healthy
+      volumes:
+            - ./data:/app/data
+```
+
+Run it once with:
+
+```bash
+docker compose run --rm report-generator
+```
+
+Output files (same as local run):
 - `data/reports/fraud_by_merchant_category.csv`
 - `data/reports/reconciliation_summary.csv`
+
+Notes:
+- Use `host.docker.internal` to reach a database running on the Windows host.
+- Ensure `data/reports` exists or is mounted; the image will create it if missing.
 
 ### Step 7 — Query the database directly
 
