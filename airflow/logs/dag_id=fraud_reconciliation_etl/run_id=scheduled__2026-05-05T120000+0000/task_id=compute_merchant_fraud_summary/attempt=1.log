@@ -1,0 +1,14 @@
+[2026-05-06T00:01:58.556+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fraud_reconciliation_etl.compute_merchant_fraud_summary scheduled__2026-05-05T12:00:00+00:00 [queued]>
+[2026-05-06T00:01:58.687+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fraud_reconciliation_etl.compute_merchant_fraud_summary scheduled__2026-05-05T12:00:00+00:00 [queued]>
+[2026-05-06T00:01:58.714+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-05-06T00:01:58.976+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): compute_merchant_fraud_summary> on 2026-05-05 12:00:00+00:00
+[2026-05-06T00:01:59.097+0000] {standard_task_runner.py:60} INFO - Started process 505 to run task
+[2026-05-06T00:01:59.113+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'fraud_reconciliation_etl', 'compute_merchant_fraud_summary', 'scheduled__2026-05-05T12:00:00+00:00', '--job-id', '10', '--raw', '--subdir', 'DAGS_FOLDER/fraud_reconciliation_etl.py', '--cfg-path', '/tmp/tmp5ztpr103']
+[2026-05-06T00:01:59.155+0000] {standard_task_runner.py:88} INFO - Job 10: Subtask compute_merchant_fraud_summary
+[2026-05-06T00:02:00.546+0000] {task_command.py:423} INFO - Running <TaskInstance: fraud_reconciliation_etl.compute_merchant_fraud_summary scheduled__2026-05-05T12:00:00+00:00 [running]> on host 36792ec0b80a
+[2026-05-06T00:02:02.938+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='fraud-pipeline' AIRFLOW_CTX_DAG_ID='fraud_reconciliation_etl' AIRFLOW_CTX_TASK_ID='compute_merchant_fraud_summary' AIRFLOW_CTX_EXECUTION_DATE='2026-05-05T12:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-05T12:00:00+00:00'
+[2026-05-06T00:02:04.395+0000] {fraud_reconciliation_etl.py:197} INFO - Merchant fraud summary saved for 2026-05-05: 10 categories.
+[2026-05-06T00:02:04.503+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-05-06T00:02:06.187+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=fraud_reconciliation_etl, task_id=compute_merchant_fraud_summary, execution_date=20260505T120000, start_date=20260506T000158, end_date=20260506T000206
+[2026-05-06T00:02:06.622+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-05-06T00:02:07.150+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,66 @@
+[2026-05-06T00:01:58.647+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fraud_reconciliation_etl.save_reconciliation_to_db scheduled__2026-05-05T18:00:00+00:00 [queued]>
+[2026-05-06T00:01:58.743+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fraud_reconciliation_etl.save_reconciliation_to_db scheduled__2026-05-05T18:00:00+00:00 [queued]>
+[2026-05-06T00:01:58.759+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-05-06T00:01:59.061+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): save_reconciliation_to_db> on 2026-05-05 18:00:00+00:00
+[2026-05-06T00:01:59.120+0000] {standard_task_runner.py:60} INFO - Started process 506 to run task
+[2026-05-06T00:01:59.141+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'fraud_reconciliation_etl', 'save_reconciliation_to_db', 'scheduled__2026-05-05T18:00:00+00:00', '--job-id', '11', '--raw', '--subdir', 'DAGS_FOLDER/fraud_reconciliation_etl.py', '--cfg-path', '/tmp/tmp6cp9s6t_']
+[2026-05-06T00:01:59.187+0000] {standard_task_runner.py:88} INFO - Job 11: Subtask save_reconciliation_to_db
+[2026-05-06T00:02:00.452+0000] {task_command.py:423} INFO - Running <TaskInstance: fraud_reconciliation_etl.save_reconciliation_to_db scheduled__2026-05-05T18:00:00+00:00 [running]> on host 36792ec0b80a
+[2026-05-06T00:02:03.471+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='fraud-pipeline' AIRFLOW_CTX_DAG_ID='fraud_reconciliation_etl' AIRFLOW_CTX_TASK_ID='save_reconciliation_to_db' AIRFLOW_CTX_EXECUTION_DATE='2026-05-05T18:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-05T18:00:00+00:00'
+[2026-05-06T00:02:04.252+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/fraud_reconciliation_etl.py", line 136, in save_reconciliation_to_db
+    cur.execute("""
+psycopg2.errors.StringDataRightTruncation: value too long for type character varying(30)
+
+[2026-05-06T00:02:05.518+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=fraud_reconciliation_etl, task_id=save_reconciliation_to_db, execution_date=20260505T180000, start_date=20260506T000158, end_date=20260506T000205
+[2026-05-06T00:02:06.218+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 11 for task save_reconciliation_to_db (value too long for type character varying(30)
+; 506)
+[2026-05-06T00:02:06.481+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-05-06T00:02:06.917+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-06T02:36:28.373+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fraud_reconciliation_etl.save_reconciliation_to_db scheduled__2026-05-05T18:00:00+00:00 [queued]>
+[2026-05-06T02:36:28.430+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fraud_reconciliation_etl.save_reconciliation_to_db scheduled__2026-05-05T18:00:00+00:00 [queued]>
+[2026-05-06T02:36:28.436+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-05-06T02:36:28.502+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): save_reconciliation_to_db> on 2026-05-05 18:00:00+00:00
+[2026-05-06T02:36:28.543+0000] {standard_task_runner.py:60} INFO - Started process 172 to run task
+[2026-05-06T02:36:28.574+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'fraud_reconciliation_etl', 'save_reconciliation_to_db', 'scheduled__2026-05-05T18:00:00+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/fraud_reconciliation_etl.py', '--cfg-path', '/tmp/tmpyro6hky4']
+[2026-05-06T02:36:28.590+0000] {standard_task_runner.py:88} INFO - Job 4: Subtask save_reconciliation_to_db
+[2026-05-06T02:36:29.079+0000] {task_command.py:423} INFO - Running <TaskInstance: fraud_reconciliation_etl.save_reconciliation_to_db scheduled__2026-05-05T18:00:00+00:00 [running]> on host 7cfa121f56f5
+[2026-05-06T02:36:30.661+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='fraud-pipeline' AIRFLOW_CTX_DAG_ID='fraud_reconciliation_etl' AIRFLOW_CTX_TASK_ID='save_reconciliation_to_db' AIRFLOW_CTX_EXECUTION_DATE='2026-05-05T18:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-05T18:00:00+00:00'
+[2026-05-06T02:36:31.050+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/fraud_reconciliation_etl.py", line 136, in save_reconciliation_to_db
+    cur.execute("""
+psycopg2.errors.StringDataRightTruncation: value too long for type character varying(30)
+
+[2026-05-06T02:36:31.248+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=fraud_reconciliation_etl, task_id=save_reconciliation_to_db, execution_date=20260505T180000, start_date=20260506T023628, end_date=20260506T023631
+[2026-05-06T02:36:31.548+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 4 for task save_reconciliation_to_db (value too long for type character varying(30)
+; 172)
+[2026-05-06T02:36:31.648+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-05-06T02:36:32.078+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-06T02:41:28.207+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fraud_reconciliation_etl.save_reconciliation_to_db scheduled__2026-05-05T18:00:00+00:00 [queued]>
+[2026-05-06T02:41:28.238+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fraud_reconciliation_etl.save_reconciliation_to_db scheduled__2026-05-05T18:00:00+00:00 [queued]>
+[2026-05-06T02:41:28.239+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-05-06T02:41:28.287+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): save_reconciliation_to_db> on 2026-05-05 18:00:00+00:00
+[2026-05-06T02:41:28.300+0000] {standard_task_runner.py:60} INFO - Started process 171 to run task
+[2026-05-06T02:41:28.314+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'fraud_reconciliation_etl', 'save_reconciliation_to_db', 'scheduled__2026-05-05T18:00:00+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/fraud_reconciliation_etl.py', '--cfg-path', '/tmp/tmp2m65bnog']
+[2026-05-06T02:41:28.320+0000] {standard_task_runner.py:88} INFO - Job 3: Subtask save_reconciliation_to_db
+[2026-05-06T02:41:28.603+0000] {task_command.py:423} INFO - Running <TaskInstance: fraud_reconciliation_etl.save_reconciliation_to_db scheduled__2026-05-05T18:00:00+00:00 [running]> on host 15131ab1a617
+[2026-05-06T02:41:29.081+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='fraud-pipeline' AIRFLOW_CTX_DAG_ID='fraud_reconciliation_etl' AIRFLOW_CTX_TASK_ID='save_reconciliation_to_db' AIRFLOW_CTX_EXECUTION_DATE='2026-05-05T18:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-05T18:00:00+00:00'
+[2026-05-06T02:41:29.167+0000] {fraud_reconciliation_etl.py:150} INFO - Reconciliation report saved to PostgreSQL.
+[2026-05-06T02:41:29.169+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-05-06T02:41:29.221+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=fraud_reconciliation_etl, task_id=save_reconciliation_to_db, execution_date=20260505T180000, start_date=20260506T024128, end_date=20260506T024129
+[2026-05-06T02:41:29.279+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-05-06T02:41:29.466+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
